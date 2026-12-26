@@ -1,0 +1,57 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { scroll-behavior: smooth; -webkit-tap-highlight-color: transparent; }
+  body { @apply bg-light-surface text-light-on-surface font-body antialiased overflow-x-clip selection:bg-champagne-gold selection:text-deep-forest-green; }
+  body[data-theme='dark'] { @apply bg-deep-forest-green text-warm-ivory; }
+  button { -webkit-tap-highlight-color: transparent; }
+  :focus-visible { outline: 2px solid #C6A46A; outline-offset: 2px; }
+  input[type='search']::-webkit-search-cancel-button { filter: sepia(1); }
+  :where(.icon) { font-size: 24px; }
+}
+
+@layer components {
+  .icon { display: inline-block; width: 1em; height: 1em; flex-shrink: 0; vertical-align: middle; fill: currentColor; }
+  .texture-paper {
+    background-image:
+      radial-gradient(circle at 18% 12%, rgba(198, 164, 106, 0.07) 0%, transparent 45%),
+      repeating-linear-gradient(0deg, rgba(16, 43, 37, 0.014) 0px, rgba(16, 43, 37, 0.014) 1px, transparent 1px, transparent 4px);
+  }
+  .texture-forest-grain {
+    background-image:
+      radial-gradient(circle at 50% 22%, rgba(198, 164, 106, 0.09) 0%, transparent 55%),
+      repeating-linear-gradient(90deg, rgba(245, 235, 221, 0.015) 0px, rgba(245, 235, 221, 0.015) 1px, transparent 1px, transparent 5px);
+  }
+  .card-ambient { box-shadow: 0 8px 24px -10px rgba(16, 43, 37, 0.10); }
+  .card-dark-ambient { box-shadow: 0 12px 28px -12px rgba(4, 32, 26, 0.70); }
+  .card-lift { @apply transition-all duration-surface-enter hover:-translate-y-1 hover:shadow-[0_18px_32px_-14px_rgba(16,43,37,0.28)]; }
+
+  .shell { @apply mx-auto w-full max-w-md md:max-w-5xl; }
+  .btn { @apply inline-flex items-center justify-center gap-gutter-sm rounded-full px-gutter-xl py-gutter-md font-body text-label-lg transition-all duration-state-change active:scale-[0.97] disabled:pointer-events-none disabled:opacity-50; }
+  .btn-primary { @apply bg-light-primary text-light-on-primary hover:opacity-90; }
+  .btn-gold { @apply bg-champagne-gold text-deep-forest-green hover:bg-gold-light; }
+  .btn-walnut { @apply bg-walnut-brown text-light-on-secondary hover:bg-walnut-dark; }
+  .icon-btn { @apply relative inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full transition-all duration-state-change active:scale-95; }
+  .field { @apply w-full rounded-md border border-ivory-border bg-ivory-tint px-gutter-lg py-gutter-md text-body-lg text-charcoal placeholder:text-light-on-surface-variant/70 focus:border-deep-forest-green focus:ring-0; }
+
+  .skeleton-shimmer {
+    background: linear-gradient(90deg, rgba(235, 225, 211, 0.6) 25%, rgba(249, 239, 225, 0.9) 50%, rgba(235, 225, 211, 0.6) 75%);
+    background-size: 200% 100%;
+    animation: skelShimmer 1.6s ease-in-out infinite;
+  }
+  .no-scrollbar { scrollbar-width: none; }
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+  .animate-emblem { animation: emblemFloat 5s ease-in-out infinite; }
+  .animate-loader { animation: shimmerBar 2s cubic-bezier(0.4, 0, 0.2, 1) infinite; }
+}
+
+@keyframes skelShimmer { from { background-position: 200% 0; } to { background-position: -200% 0; } }
+@keyframes emblemFloat { 50% { transform: translateY(-4px) scale(1.015); } }
+@keyframes shimmerBar { from { transform: translateX(-100%); } to { transform: translateX(220%); } }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition-duration: 0.01ms !important; }
+}
